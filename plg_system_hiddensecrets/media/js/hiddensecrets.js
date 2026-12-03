@@ -10,18 +10,10 @@ if (options) {
         console.debug('HiddenSecrets init', options);
     }
 
-    document.addEventListener('contextmenu', (event) => {
-
-        const trigger = event.target.closest(options.selector);
-
-        if (!trigger) {
-            return;
-        }
-
-        if (options.suppress) {
-            event.preventDefault();
-        }
-
+    /**
+     * Display the hidden secrets modal.
+     */
+    const showModal = () => {
         const modalEl = document.getElementById('plg-system-hiddensecrets-modal');
 
         if (!modalEl) {
@@ -35,6 +27,64 @@ if (options) {
         });
 
         modal.show();
+    };
+
+    document.addEventListener('contextmenu', (event) => {
+
+        const trigger = event.target.closest(options.selector);
+
+        if (!trigger) {
+            return;
+        }
+
+        if (options.suppress) {
+            event.preventDefault();
+        }
+
+        showModal();
     });
+
+    /**
+     * --------------------------------------------------------
+     * Konami Code trigger
+     * ↑ ↑ ↓ ↓ ← → ← → B A
+     * --------------------------------------------------------
+     */
+    if (options.konami) {
+        const sequence = [
+            'ArrowUp',
+            'ArrowUp',
+            'ArrowDown',
+            'ArrowDown',
+            'ArrowLeft',
+            'ArrowRight',
+            'ArrowLeft',
+            'ArrowRight',
+            'b',
+            'a'
+        ];
+
+        let position = 0;
+
+        document.addEventListener('keydown', (event) => {
+            const key = event.key.length === 1
+                ? event.key.toLowerCase()
+                : event.key;
+
+            if (key === sequence[position]) {
+                position++;
+
+                if (position === sequence.length) {
+                    position = 0;
+                    showModal();
+                }
+
+                return;
+            }
+
+            // Allow an immediate restart if the current key is the first key
+            position = key === sequence[0] ? 1 : 0;
+        });
+    }
 
 }
