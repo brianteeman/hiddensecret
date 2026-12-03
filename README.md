@@ -1,189 +1,108 @@
-# System - Hidden Secrets (Joomla 6 Plugin)
+# Hidden Secrets
 
-A Joomla 6 system plugin that replaces the browser’s default right-click context menu with a Bootstrap modal containing content from a Joomla module. Additionally the modal can be triggered with a konami code.
+A Joomla 6 system plugin that opens a Bootstrap modal containing the output of a Joomla module. The modal can be triggered by right-clicking a configured element or by entering the Konami code:
 
-This creates a simple way to add hidden panels, developer tools, or contextual UI triggered from any frontend element.
+`↑ ↑ ↓ ↓ ← → ← → B A`
 
-This is really just a bit of fun - I like to suprise site visitors with various **Hidden Secrets**.
-
-<img width="1280" height="640" alt="Brian Teeman sat at his messy desk" src="https://github.com/user-attachments/assets/4db8faa0-e123-4974-905c-6e8d108275e7" />
-
-
----
+This is really just a bit of fun — a way to surprise site visitors with hidden panels, developer tools, contextual content or an Easter egg.
 
 ## Features
 
-- Intercepts right-click events on a configurable CSS selector
-- Prevents the default browser context menu
-- Opens a Bootstrap modal instead
-- Loads modal content from a Joomla module position
+- Opens a Bootstrap modal from a configurable CSS selector
+- Optionally suppresses the browser's normal context menu
+- Displays the output of one or more Joomla modules from a configurable module position
+- Supports the Konami code as an alternative trigger
+- Configurable modal title, size, backdrop, keyboard behaviour and focus
 - Lightweight frontend-only behaviour
 - No template overrides required
 
----
+## Requirements
 
-## How It Works
+- Joomla 6
+- PHP 8.3 or later
+- A frontend template that loads Joomla's Bootstrap modal asset
 
-When enabled, the plugin:
+## Installation
 
-1. Checks whether a module is published in the position:
-   ```
-   hiddensecret
-   ```
-   or any module position defined in the plugin configuration 
+1. Download the latest `plg_system_hiddensecrets.zip` from the [GitHub Releases](https://github.com/brianteeman/hiddensecret/releases) page.
+2. In Joomla, go to **System → Install → Extensions** and install the ZIP.
+3. Go to **System → Plugins**, find **System - Hidden Secrets**, and enable it.
+4. Configure the trigger selector and module position as required.
 
-2. Listens for right-click events on a configured CSS selector (e.g. `.navbar-brand`)
+## Configuration
 
-3. If both conditions are true:
-   - The browser context menu is blocked
-   - A Bootstrap modal is opened
-   - The modal content is rendered from the module position `hiddensecret`
+**Trigger Selector**
 
----
+The CSS selector for the element that opens the modal on right-click. The default is `.navbar-brand`. Any valid CSS selector can be used, for example `#main-menu`, `.site-header` or `button.admin-trigger`. The selector is validated when the plugin initialises. If it is invalid, the right-click trigger is disabled and a warning is written to the browser console when Debug is enabled. The Konami code trigger continues to work independently.
 
-## Plugin Configuration
+**Module Position**
 
-The plugin has a several options:
+The position containing the module output to display in the modal. The default is `hiddensecret`. Create or select a Joomla module, enter this position in its Position field and publish it. Use a position that your template does not otherwise display.
 
-### Trigger Selector
+**Modal Title and Size**
 
-Defines the CSS selector that will trigger the modal on right-click.
+The title is optional. The size can be Small, Large, Extra Large or Fullscreen.
 
-Example:
-```
-.navbar-brand
-```
+**Backdrop, Close on Escape and Focus Modal**
 
-You can use any valid CSS selector, such as:
+These options control the corresponding Bootstrap modal behaviour. The defaults are intended to provide the expected modal interaction.
 
-- `.navbar-brand`
-- `#main-menu`
-- `.site-header`
-- `button.admin-trigger`
+**Suppress Browser Context Menu**
 
-### Module Position
+When enabled, the browser's normal context menu is suppressed when right-clicking the configured trigger element. The modal still opens when this option is disabled.
 
-Defines the position that the module you wish to be displaed in the modal is in. The default is **hiddensecret** but you can configure it to use any module position. The position must not be a position that your template displays. In the module drop down select for the available positions you can simply type the name of the position you want to use.
+**Debug**
 
-### Modal Title
+When enabled, diagnostic information about the plugin configuration is written to the browser console.
 
-Optionaly add a title to the modal
+## The Konami code
 
-### Modal Size
+The modal can also be opened by entering the classic Konami code:
 
-The default size is **large** but you can select from Small, Large, Extra Large and Full Screen
+`↑ ↑ ↓ ↓ ← → ← → B A`
 
-### Backdrop
+This provides an alternative trigger that does not depend on the configured CSS selector.
 
-By default the modal is displayed on top of a shaded backdrop. You can disable it with this option
+## Repository structure
 
-### Close on Escape
+The installable Joomla extension is kept in `plg_system_hiddensecrets/`. The repository also contains the update manifest, documentation and GitHub Actions release workflow.
 
-For accessibility and expected behaviour you should probably leave this to **Yes**
-
-### Focus Modal
-
-For accessibility and expected behaviour you should probably leave this to **Yes**
-
-### Suppress Browser Context Menu
-
-Normally your browser will display a **context menu** when you right click. With this set to the default **Yes** the context menu will not be displayed for the target element.
-
-### Debug
-
-When enabled you will be able to see and confirm the plugin settings in use on your site front end in the browser console.
-
----
-
-## Module Requirement
-
-To display content in the modal:
-
-1. Create or select a Joomla module
-2. Assign it to the module position:
-
-```
-hiddensecret
-```
-or the position defined in the plugin configuration
-
-3. Publish the module
-
-If no module is assigned and published to this position, the plugin does nothing.
-
----
-
-## Usage Example
-
-### 1. Enable the plugin
-
-Go to:
-
-System → Plugins → System - Hidden Secrets
-
-Enable it.
-
----
-
-### 2. Set the trigger selector
-
-Example:
-
-```
-.navbar-brand
+```text
+.github/
+└── workflows/
+    └── release.yml
+plg_system_hiddensecrets/
+├── language/
+│   └── en-GB/
+├── media/
+│   └── js/
+├── services/
+│   └── provider.php
+├── src/
+│   └── Extension/
+│       └── HiddenSecrets.php
+├── tmpl/
+│   └── modal.php
+├── changelog.xml
+└── hiddensecrets.xml
+update.xml
+README.md
+LICENSE
 ```
 
----
+## Creating a release
 
-### 3. Create a module
+Releases are built automatically by GitHub Actions.
 
-- Position: `hiddensecret`
-- Publish it
-- Add any content you want (HTML, custom module output, forms, debug tools, etc.)
+1. Update the extension version in `plg_system_hiddensecrets/hiddensecrets.xml` and the version in the root `update.xml`.
+2. Update `plg_system_hiddensecrets/changelog.xml` with the release notes.
+3. Commit and push the changes to `main`.
+4. Merge the release changes into `main`, then create and push a version tag in the format `v1.2.0` (replace the example with the new version).
 
----
+The **Build and publish release** workflow runs when a `v*` tag is pushed. It packages the contents of `plg_system_hiddensecrets/` into `plg_system_hiddensecrets.zip` and attaches that installable ZIP to a GitHub Release.
 
-### 4. Test it
-
-Right-click on the selected element (e.g. navbar-brand).
-
-Instead of the browser’s context menu, a Bootstrap modal will appear containing your module content.
-
----
-
-## Use Cases
-
-- Hidden admin or developer tools
-- Debug panels
-- Easter egg features
-- Context-sensitive overlays
-- Secret navigation shortcuts
-- List of corporate logos for download
-
----
-
-## Notes
-
-- Requires Bootstrap modal support in the template (standard in Joomla 6)
-- Only triggers when:
-  - Plugin is enabled
-  - Selector matches an element on the page
-  - A module exists in position `hiddensecret`
-- Does not affect normal left-click behaviour
-
----
-
-## Behaviour Summary
-
-```
-User right-clicks element matching selector
-→ default context menu is blocked
-→ Bootstrap modal opens
-→ module content is rendered inside modal
-```
-
----
+Joomla's update server reads the root `update.xml`. The download URL points to the ZIP asset attached to the latest GitHub Release.
 
 ## License
 
-GNU General Public License v2.0 or later
+GNU General Public License version 2 or later. See [LICENSE](LICENSE).

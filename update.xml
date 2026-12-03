@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<updates>
+    <update>
+        <name>Hidden Secrets</name>
+        <description>Shows a Bootstrap modal containing module output when right-clicking a configured selector or entering the Konami code.</description>
+        <element>hiddensecrets</element>
+        <type>plugin</type>
+        <folder>system</folder>
+        <version>1.2.0</version>
+        <client>site</client>
+        <downloads>
+            <downloadurl type="upgrade" format="zip">https://github.com/brianteeman/hiddensecret/releases/latest/download/plg_system_hiddensecrets.zip</downloadurl>
+        </downloads>
+        <changelogurl>https://raw.githubusercontent.com/brianteeman/hiddensecret/main/plg_system_hiddensecrets/changelog.xml</changelogurl>
+        <tags>Stable</tags>
+        <maintainer>Brian Teeman</maintainer>
+        <maintainerurl>https://brian.teeman.net</maintainerurl>
+        <targetplatform name="joomla" version="6.[0-9]+"/>
+        <php_minimum>8.3</php_minimum>
+    </update>
+</updates>

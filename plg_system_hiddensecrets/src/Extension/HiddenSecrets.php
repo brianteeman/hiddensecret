@@ -76,11 +76,12 @@ final class HiddenSecrets extends CMSPlugin implements SubscriberInterface
             'keyboard' => (bool) $this->params->get('keyboard', 1),
             'focus'    => (bool) $this->params->get('focus', 1),
             'suppress' => (bool) $this->params->get('suppress_context', 1),
+            'konami'   => true,
             'debug'    => (bool) $this->params->get('debug', 0),
         ]);
 
         $this->modalHtml = LayoutHelper::render(
-            'plg_system_hiddensecrets.modal',
+            'modal',
             [
                 'id'      => 'plg-system-hiddensecrets-modal',
                 'modules' => $html,
@@ -89,7 +90,7 @@ final class HiddenSecrets extends CMSPlugin implements SubscriberInterface
                     'size'  => $this->params->get('size', 'lg'),
                 ],
             ],
-            JPATH_PLUGINS . '/system/hiddensecrets/layouts'
+            JPATH_PLUGINS . '/system/hiddensecrets/tmpl'
         );
     }
 
