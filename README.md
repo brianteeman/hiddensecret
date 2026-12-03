@@ -33,7 +33,7 @@ This is really just a bit of fun — a way to surprise site visitors with hidden
 
 **Trigger Selector**
 
-The CSS selector for the element that opens the modal on right-click. The default is `.navbar-brand`. Any valid CSS selector can be used, for example `#main-menu`, `.site-header` or `button.admin-trigger`.
+The CSS selector for the element that opens the modal on right-click. The default is `.navbar-brand`. Any valid CSS selector can be used, for example `#main-menu`, `.site-header` or `button.admin-trigger`. The selector is validated when the plugin initialises. If it is invalid, the right-click trigger is disabled and a warning is written to the browser console when Debug is enabled. The Konami code trigger continues to work independently.
 
 **Module Position**
 
@@ -97,7 +97,7 @@ Releases are built automatically by GitHub Actions.
 1. Update the extension version in `plg_system_hiddensecrets/hiddensecrets.xml` and the version in the root `update.xml`.
 2. Update `plg_system_hiddensecrets/changelog.xml` with the release notes.
 3. Commit and push the changes to `main`.
-4. Create and push a version tag in the format `v1.0.2` (replace the example with the new version).
+4. Merge the release changes into `main`, then create and push a version tag in the format `v1.2.0` (replace the example with the new version).
 
 The **Build and publish release** workflow runs when a `v*` tag is pushed. It packages the contents of `plg_system_hiddensecrets/` into `plg_system_hiddensecrets.zip` and attaches that installable ZIP to a GitHub Release.
 
