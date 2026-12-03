@@ -6,7 +6,7 @@
         <element>hiddensecrets</element>
         <type>plugin</type>
         <folder>system</folder>
-        <version>1.0.1</version>
+        <version>1.2.0</version>
         <client>site</client>
         <downloads>
             <downloadurl type="upgrade" format="zip">https://github.com/brianteeman/hiddensecret/releases/latest/download/plg_system_hiddensecrets.zip</downloadurl>
