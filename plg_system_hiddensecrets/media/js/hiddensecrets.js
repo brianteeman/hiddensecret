@@ -29,20 +29,38 @@ if (options) {
         modal.show();
     };
 
-    document.addEventListener('contextmenu', (event) => {
+    let selectorIsValid = true;
 
-        const trigger = event.target.closest(options.selector);
+    try {
+        document.querySelector(options.selector);
+    } catch (error) {
+        selectorIsValid = false;
 
-        if (!trigger) {
-            return;
+        if (options.debug) {
+            console.warn('HiddenSecrets: Invalid CSS selector', options.selector, error);
         }
+    }
 
-        if (options.suppress) {
-            event.preventDefault();
-        }
+    if (selectorIsValid) {
+        document.addEventListener('contextmenu', (event) => {
 
-        showModal();
-    });
+            if (!(event.target instanceof Element)) {
+                return;
+            }
+
+            const trigger = event.target.closest(options.selector);
+
+            if (!trigger) {
+                return;
+            }
+
+            if (options.suppress) {
+                event.preventDefault();
+            }
+
+            showModal();
+        });
+    }
 
     /**
      * --------------------------------------------------------
