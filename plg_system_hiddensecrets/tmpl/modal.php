@@ -8,7 +8,7 @@
  */
 defined('_JEXEC') or die;
 
-use Joomla\\CMS\\Language\\Text;
+use Joomla\CMS\Language\Text;
 
 $id      = htmlspecialchars($displayData['id'], ENT_QUOTES, 'UTF-8');
 $modules = $displayData['modules'];
