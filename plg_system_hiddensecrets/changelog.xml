@@ -3,6 +3,14 @@
     <changelog>
         <element>hiddensecrets</element>
         <type>plugin</type>
+        <version>1.2.0</version>
+        <addition>
+            <item>Code tidy and github restructure</item>
+        </addition>
+    </changelog>
+    <changelog>
+        <element>hiddensecrets</element>
+        <type>plugin</type>
         <version>1.0.1</version>
         <addition>
             <item>Added update server for automatic updates.</item>
