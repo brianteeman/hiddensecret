@@ -76,6 +76,7 @@ final class HiddenSecrets extends CMSPlugin implements SubscriberInterface
             'keyboard' => (bool) $this->params->get('keyboard', 1),
             'focus'    => (bool) $this->params->get('focus', 1),
             'suppress' => (bool) $this->params->get('suppress_context', 1),
+            'konami'   => true,
             'debug'    => (bool) $this->params->get('debug', 0),
         ]);
 
