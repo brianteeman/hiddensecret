@@ -80,7 +80,7 @@ final class HiddenSecrets extends CMSPlugin implements SubscriberInterface
         ]);
 
         $this->modalHtml = LayoutHelper::render(
-            'plg_system_hiddensecrets.modal',
+            'modal',
             [
                 'id'      => 'plg-system-hiddensecrets-modal',
                 'modules' => $html,
@@ -89,7 +89,7 @@ final class HiddenSecrets extends CMSPlugin implements SubscriberInterface
                     'size'  => $this->params->get('size', 'lg'),
                 ],
             ],
-            JPATH_PLUGINS . '/system/hiddensecrets/layouts'
+            JPATH_PLUGINS . '/system/hiddensecrets/tmpl'
         );
     }
 
